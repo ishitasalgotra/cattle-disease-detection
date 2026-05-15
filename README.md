@@ -26,6 +26,17 @@ Uses Machine Learning to predict cattle diseases based on symptoms entered by th
 
 Uses Deep Learning (CNN) to detect diseases from uploaded cattle images.
 
+## ✅ Multiple Algorithm Comparison
+
+Compares multiple Machine Learning algorithms and automatically selects the best-performing model.
+
+Algorithms compared:
+
+* Random Forest
+* Decision Tree
+* SVM
+* KNN
+
 ## ✅ Blockchain Storage
 
 Stores prediction records securely using blockchain concepts.
@@ -63,6 +74,7 @@ Maintains session-based prediction history.
 | CNN Architecture     | MobileNetV2              |
 | Blockchain           | Custom Python Blockchain |
 | Data Processing      | Pandas, NumPy            |
+| Visualization        | Matplotlib               |
 | Model Storage        | Joblib, H5               |
 | Programming Language | Python                   |
 
@@ -70,7 +82,22 @@ Maintains session-based prediction history.
 
 # 🧠 Machine Learning Model
 
-## Algorithm Used
+## Algorithms Evaluated
+
+| Algorithm     | Accuracy |
+| ------------- | -------- |
+| Random Forest | 100%     |
+| Decision Tree | 99.5%    |
+| SVM           | 100%     |
+| KNN           | 100%     |
+
+The best-performing model was automatically selected and saved for deployment.
+
+---
+
+# 🏆 Best Performing Models
+
+## Symptom Prediction Model
 
 ### Random Forest Classifier
 
@@ -134,6 +161,43 @@ Each block contains:
 
 ---
 
+# 🧩 System Architecture
+
+```text
+                ┌──────────────────┐
+                │   User Input     │
+                │ Symptoms + Image │
+                └────────┬─────────┘
+                         ↓
+                ┌──────────────────┐
+                │ Streamlit UI     │
+                └────────┬─────────┘
+                         ↓
+        ┌────────────────────────────────┐
+        │ Machine Learning Prediction    │
+        │ Random Forest / SVM / KNN      │
+        └────────────────┬───────────────┘
+                         ↓
+        ┌────────────────────────────────┐
+        │ CNN Image Classification       │
+        │ MobileNetV2                    │
+        └────────────────┬───────────────┘
+                         ↓
+                ┌──────────────────┐
+                │ Final Prediction │
+                └────────┬─────────┘
+                         ↓
+         ┌────────────────────────────┐
+         │ Recommendations & Severity │
+         └────────────┬───────────────┘
+                      ↓
+         ┌────────────────────────────┐
+         │ Blockchain Secure Storage  │
+         └────────────────────────────┘
+```
+
+---
+
 # 📂 Project Structure
 
 ```text
@@ -141,6 +205,7 @@ cattle-disease-project/
 │
 ├── app.py
 ├── blockchain.py
+├── model_comparison.py
 ├── requirements.txt
 │
 ├── dataset/
@@ -171,11 +236,15 @@ git clone <repository-url>
 cd cattle-disease-project
 ```
 
+---
+
 ## 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
+
+---
 
 ## 3. Activate Environment
 
@@ -190,6 +259,8 @@ venv\Scripts\activate
 ```bash
 source venv/bin/activate
 ```
+
+---
 
 ## 4. Install Dependencies
 
@@ -259,6 +330,16 @@ This generates:
 ```text
 models/symptom_model.pkl
 ```
+
+---
+
+## Generate Model Comparison Graph
+
+```bash
+python model_comparison.py
+```
+
+Displays comparison graph between ML algorithms.
 
 ---
 
@@ -350,6 +431,30 @@ Blockchain Storage
 
 ---
 
+# 📸 Application Screenshots
+
+## Home Dashboard
+
+(Add screenshot here)
+
+## Disease Prediction Result
+
+(Add screenshot here)
+
+## Recommendation System
+
+(Add screenshot here)
+
+## Blockchain Record
+
+(Add screenshot here)
+
+## Model Comparison Graph
+
+(Add screenshot here)
+
+---
+
 # 👩‍💻 Developed Using
 
 * Python
@@ -358,6 +463,7 @@ Blockchain Storage
 * Scikit-learn
 * Pandas
 * NumPy
+* Matplotlib
 * Blockchain Concepts
 
 ---
