@@ -1,0 +1,9 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 2
+
+names:
+  0: foot_and_mouth
+  1: lumpy_skin

@@ -1,18 +1,18 @@
-# 🐄 Smart Cattle Disease Prediction System
+# 🐄 Smart Cattle Disease Detection System
 
-An AI-powered cattle healthcare system that predicts cattle diseases using:
+An AI-powered cattle healthcare system that predicts and detects cattle diseases using:
 
 * 🧠 Machine Learning
-* 📸 Computer Vision
-* 🔗 Blockchain
+* 📸 YOLO Object Detection
 * 🌐 Streamlit Web Application
 
 The system allows farmers or veterinarians to:
 
 * Predict diseases from symptoms
 * Upload cattle images for disease detection
+* Detect infected regions using bounding boxes
 * View severity levels and recommendations
-* Securely store predictions using blockchain
+* Monitor prediction history
 
 ---
 
@@ -24,7 +24,7 @@ Uses Machine Learning to predict cattle diseases based on symptoms entered by th
 
 ## ✅ Image-Based Disease Detection
 
-Uses Deep Learning (CNN) to detect diseases from uploaded cattle images.
+Uses YOLOv8 Object Detection to detect cattle diseases from uploaded images and highlight infected regions using bounding boxes.
 
 ## ✅ Multiple Algorithm Comparison
 
@@ -35,11 +35,11 @@ Algorithms compared:
 * Random Forest
 * Decision Tree
 * SVM
-* KNN
+* AdaBoost
 
-## ✅ Blockchain Storage
+## ✅ YOLO Disease Localization
 
-Stores prediction records securely using blockchain concepts.
+Highlights disease-affected regions directly on cattle images using Computer Vision.
 
 ## ✅ Severity Analysis
 
@@ -66,17 +66,15 @@ Maintains session-based prediction history.
 
 # 🛠️ Tech Stack
 
-| Layer                | Technology               |
-| -------------------- | ------------------------ |
-| Frontend             | Streamlit                |
-| Machine Learning     | Scikit-learn             |
-| Deep Learning        | TensorFlow / Keras       |
-| CNN Architecture     | MobileNetV2              |
-| Blockchain           | Custom Python Blockchain |
-| Data Processing      | Pandas, NumPy            |
-| Visualization        | Matplotlib               |
-| Model Storage        | Joblib, H5               |
-| Programming Language | Python                   |
+| Layer                | Technology      |
+| -------------------- | --------------- |
+| Frontend             | Streamlit       |
+| Machine Learning     | Scikit-learn    |
+| Computer Vision      | YOLOv8          |
+| Data Processing      | Pandas, NumPy   |
+| Visualization        | Matplotlib      |
+| Model Storage        | Joblib, PyTorch |
+| Programming Language | Python          |
 
 ---
 
@@ -86,10 +84,10 @@ Maintains session-based prediction history.
 
 | Algorithm     | Accuracy |
 | ------------- | -------- |
-| Random Forest | 100%     |
-| Decision Tree | 99.5%    |
-| SVM           | 100%     |
-| KNN           | 100%     |
+| Random Forest | 98%      |
+| Decision Tree | 95%      |
+| SVM           | 92%      |
+| AdaBoost      | 89%      |
 
 The best-performing model was automatically selected and saved for deployment.
 
@@ -106,7 +104,7 @@ Used for symptom-based disease prediction.
 ### Why Random Forest?
 
 * High accuracy
-* Handles medical tabular data efficiently
+* Handles tabular symptom data efficiently
 * Reduces overfitting
 * Works well with binary symptom inputs
 
@@ -120,44 +118,23 @@ Symptoms → Feature Vector → Random Forest → Disease Prediction
 
 # 📸 Computer Vision Model
 
-## CNN Architecture Used
+## YOLOv8 Object Detection
 
-### MobileNetV2
+Used for image-based cattle disease detection and localization.
 
-Used for image-based cattle disease detection.
+### Why YOLOv8?
 
-### Why MobileNetV2?
+* Real-time object detection
+* Detects infected regions using bounding boxes
+* Lightweight and fast
+* Suitable for computer vision applications
+* Better than simple image classification for lesion detection
 
-* Lightweight architecture
-* Fast prediction
-* Suitable for real-time deployment
-* Good classification accuracy
-
-### Deep Learning Workflow
+### YOLO Workflow
 
 ```text
-Cattle Image → CNN → Disease Prediction
+Cattle Image → YOLO Detection → Bounding Boxes → Disease Prediction
 ```
-
----
-
-# 🔗 Blockchain Module
-
-A lightweight blockchain implementation is used to securely store prediction records.
-
-Each block contains:
-
-* Prediction data
-* Timestamp
-* Previous hash
-* Current hash
-
-### Blockchain Benefits
-
-* Tamper resistance
-* Data integrity
-* Transparent records
-* Secure prediction history
 
 ---
 
@@ -166,34 +143,38 @@ Each block contains:
 ```text
                 ┌──────────────────┐
                 │   User Input     │
-                │ Symptoms + Image │
+                │ Symptoms / Image │
                 └────────┬─────────┘
                          ↓
                 ┌──────────────────┐
                 │ Streamlit UI     │
                 └────────┬─────────┘
                          ↓
-        ┌────────────────────────────────┐
-        │ Machine Learning Prediction    │
-        │ Random Forest / SVM / KNN      │
-        └────────────────┬───────────────┘
-                         ↓
-        ┌────────────────────────────────┐
-        │ CNN Image Classification       │
-        │ MobileNetV2                    │
-        └────────────────┬───────────────┘
-                         ↓
-                ┌──────────────────┐
-                │ Final Prediction │
-                └────────┬─────────┘
-                         ↓
          ┌────────────────────────────┐
-         │ Recommendations & Severity │
+         │ If Image Uploaded?         │
          └────────────┬───────────────┘
+                      │
+          YES         │        NO
+                      │
                       ↓
-         ┌────────────────────────────┐
-         │ Blockchain Secure Storage  │
-         └────────────────────────────┘
+        ┌────────────────────────────┐
+        │ YOLO Object Detection      │
+        │ Disease Localization       │
+        └────────────┬───────────────┘
+                      │
+                      ↓
+        ┌────────────────────────────┐
+        │ Bounding Boxes + Detection │
+        └────────────┬───────────────┘
+                      │
+                      ↓
+              ┌───────────────┐
+              │ Final Result  │
+              └──────┬────────┘
+                     ↓
+      ┌────────────────────────────┐
+      │ Recommendations & Severity │
+      └────────────────────────────┘
 ```
 
 ---
@@ -204,25 +185,27 @@ Each block contains:
 cattle-disease-project/
 │
 ├── app.py
-├── blockchain.py
 ├── model_comparison.py
+├── train_model.py
 ├── requirements.txt
+├── README.md
 │
 ├── dataset/
-│   ├── Training.csv
-│   ├── healthy/
-│   ├── lumpy/
-│   └── foot-and-mouth/
+│   └── Training.csv
 │
 ├── models/
 │   └── symptom_model.pkl
 │
-├── cv/
-│   ├── cv_model.py
-│   ├── train_cv_model.py
-│   └── cv_model.h5
+├── yolo/
+│   ├── train/
+│   ├── valid/
+│   ├── data.yaml
+│   ├── train_yolo.py
+│   └── test_yolo.py
 │
-└── train_model.py
+├── runs/
+│   └── detect/
+│       └── train-4/
 ```
 
 ---
@@ -291,7 +274,7 @@ http://localhost:8501
 The system uses:
 
 * Symptom dataset (`Training.csv`)
-* Cattle disease image dataset
+* YOLO cattle disease image dataset
 
 ### Symptom Dataset Contains
 
@@ -309,7 +292,7 @@ The system uses:
 * Mastitis
 * Blackleg
 * Foot-and-mouth
-* Lumpy
+* Lumpy Skin Disease
 * Anthrax
 * Rabies
 * Healthy
@@ -343,36 +326,32 @@ Displays comparison graph between ML algorithms.
 
 ---
 
-## Train CNN Model
+## Train YOLO Model
 
 ```bash
-python cv/train_cv_model.py
+python yolo/train_yolo.py
 ```
 
-This generates:
+This generates trained YOLO weights inside:
 
 ```text
-cv/cv_model.h5
+runs/detect/train-4/
 ```
 
 ---
 
 # 📈 Prediction Workflow
 
+## 🔹 ML Prediction Flow
+
 ```text
-User Inputs Symptoms + Uploads Image
-                ↓
-Streamlit Frontend
-                ↓
-Random Forest Prediction
-                ↓
-CNN Image Prediction
-                ↓
-Final Disease Detection
-                ↓
-Severity & Recommendations
-                ↓
-Blockchain Storage
+Symptoms → Machine Learning → Disease Prediction
+```
+
+## 🔹 Computer Vision Flow
+
+```text
+Cattle Image → YOLO Detection → Bounding Boxes → Disease Classification
 ```
 
 ---
@@ -391,13 +370,12 @@ Blockchain Storage
 # 💡 Future Enhancements
 
 * Real-time IoT sensor integration
-* GPS-based cattle tracking
+* Mobile app deployment
 * Cloud deployment
-* Mobile app integration
 * Multi-language support
-* Advanced blockchain ledger
+* Larger cattle disease dataset
 * Real-time veterinary alerts
-* Larger disease dataset
+* Edge AI deployment for farms
 
 ---
 
@@ -412,72 +390,46 @@ Blockchain Storage
 
 ---
 
-# 📚 Algorithms That Could Also Be Used
+# 📚 Algorithms Used
 
-## Machine Learning Alternatives
+## Machine Learning
 
+* Random Forest
 * Decision Tree
-* Naive Bayes
-* KNN
 * SVM
-* XGBoost
+* AdaBoost
 
-## Deep Learning Alternatives
+## Computer Vision
 
-* ResNet50
-* VGG16
-* EfficientNet
-* Custom CNN
+* YOLOv8 Object Detection
 
 ---
 
-# 📸 Application Screenshots
 
-## Home Dashboard
-
-(Add screenshot here)
-
-## Disease Prediction Result
-
-(Add screenshot here)
-
-## Recommendation System
-
-(Add screenshot here)
-
-## Blockchain Record
-
-(Add screenshot here)
-
-## Model Comparison Graph
-
-(Add screenshot here)
-
----
 
 # 👩‍💻 Developed Using
 
 * Python
 * Streamlit
-* TensorFlow
 * Scikit-learn
+* YOLOv8
+* OpenCV
 * Pandas
 * NumPy
 * Matplotlib
-* Blockchain Concepts
 
 ---
 
 # 📌 Conclusion
 
-The Smart Cattle Disease Prediction System combines Machine Learning, Deep Learning, Blockchain, and Web Technologies to create an intelligent cattle healthcare platform.
+The Smart Cattle Disease Detection System combines Machine Learning and YOLO-based Computer Vision to create an intelligent cattle healthcare platform.
 
 The system helps in:
 
 * Early disease detection
+* Disease localization using bounding boxes
 * Faster diagnosis
 * Farmer assistance
-* Secure medical record management
 * Improving livestock healthcare efficiency
 
-This project demonstrates the integration of AI and modern technologies in smart agriculture and veterinary healthcare.
+This project demonstrates the practical application of Artificial Intelligence in smart agriculture and veterinary healthcare.

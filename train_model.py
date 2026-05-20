@@ -4,10 +4,13 @@ import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier,
+    AdaBoostClassifier
+)
+
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.svm import SVC
-from sklearn.neighbors import KNeighborsClassifier
 
 # Load dataset
 df = pd.read_csv("dataset/Training.csv")
@@ -33,7 +36,7 @@ models = {
 
     "SVM": SVC(),
 
-    "KNN": KNeighborsClassifier()
+    "AdaBoost": AdaBoostClassifier()
 }
 
 best_accuracy = 0
@@ -44,11 +47,17 @@ print("\nMODEL COMPARISON RESULTS\n")
 # Train and evaluate models
 for name, model in models.items():
 
+    # Train model
     model.fit(X_train, y_train)
 
+    # Predict
     predictions = model.predict(X_test)
 
-    accuracy = accuracy_score(y_test, predictions)
+    # Accuracy
+    accuracy = accuracy_score(
+        y_test,
+        predictions
+    )
 
     print(f"{name}: {accuracy:.4f}")
 
